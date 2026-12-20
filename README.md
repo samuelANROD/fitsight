@@ -40,3 +40,7 @@ Usage:
 Status:
 
   Early development. Things will change.
+
+License:
+
+  MIT. See LICENSE.
