@@ -1,0 +1,17 @@
+# FITS data (large files, kept local)
+data/*
+!data/.gitkeep
+*.fits
+*.fit
+*.fts
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor and system
+.vscode/
+.idea/
+.DS_Store
