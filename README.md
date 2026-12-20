@@ -1,46 +1,67 @@
-fitsight
-========
+# fitsight
 
-A small tool for reading and inspecting astronomical images stored in
-the FITS format, written in Python on top of Astropy.
+**fitsight** is a lightweight Python tool for reading, inspecting, and analyzing astronomical images stored in the FITS (Flexible Image Transport System) format, built on top of [Astropy](https://www.astropy.org/).
 
-This is a learning project. It is not meant to replace established
-tools; it exists so I can understand how FITS files work and how to
-handle scientific data in Python, one piece at a time.
+This is an educational project focused on exploring the FITS format and learning how to work with astronomical data in Python. Its purpose is to provide a practical introduction to scientific image processing, developing each feature step by step rather than replacing established astronomical software.
 
-What it does (or will do):
+## Features
 
- - open .fits files and list their HDUs
- - print header information
- - report image dimensions and data type
- - display images with matplotlib (linear, zscale, percentile)
- - compute basic pixel statistics (mean, median, min, max, std)
- - plot pixel value histograms
+The project aims to provide the following functionality:
 
-Layout:
+- **FITS file inspection:** Open FITS files and list their Header/Data Units (HDUs).
+- **Header information:** Display metadata and relevant information stored in FITS headers.
+- **Image properties:** Report image dimensions, array shape, and data type.
+- **Image visualization:** Display astronomical images using Matplotlib, with different intensity scaling methods:
+  - Linear
+  - ZScale
+  - Percentile
+- **Pixel statistics:** Calculate basic statistical properties, including mean, median, minimum, maximum, and standard deviation.
+- **Histograms:** Generate histograms to visualize pixel value distributions.
 
-  src/fitsight/fits_image.py   the FitsImage class
-  src/fitsight/stats.py        pixel statistics
-  src/fitsight/plotting.py     image and histogram plots
-  main.py                      entry point
-  data/                        local FITS files (not tracked)
+## Project Structure
 
-Requirements:
+```text
+fitsight/
+├── src/
+│   └── fitsight/
+│       ├── fits_image.py   # FITS image handling
+│       ├── stats.py        # Pixel statistics
+│       └── plotting.py     # Image and histogram visualization
+├── data/                   # Local FITS files (not tracked)
+├── main.py                 # Application entry point
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
 
-  Python 3, astropy, numpy, matplotlib
+## Requirements
 
-  pip install -r requirements.txt
+- Python 3
+- [Astropy](https://www.astropy.org/)
+- [NumPy](https://numpy.org/)
+- [Matplotlib](https://matplotlib.org/)
 
-Usage:
+Install the required dependencies:
 
-  Put your FITS files in data/ and run
+```bash
+pip install -r requirements.txt
+```
 
-  python main.py
+## Usage
 
-Status:
+1. Place your FITS files inside the `data/` directory.
+2. Run the application:
 
-  Early development. Things will change.
+```bash
+python main.py
+```
 
-License:
+## Project Status
 
-  MIT. See LICENSE.
+**Early Development**
+
+fitsight is currently under development. Features, structure, and implementation may change as the project evolves and new concepts are explored.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
