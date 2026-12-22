@@ -1,5 +1,6 @@
 from pathlib import Path
 from src.fitsight.fits_image import FitsImage
+from src.fitsight.stats import compute_stats
 
 data_dir = Path("data")
 # list for images, using .glob("*.fits")
@@ -15,7 +16,15 @@ if not data_dir.exists():
 
 # loops for images
 for files in fits_files:
-    img = FitsImage(files)
+
+    #src/fits_image
+    img = FitsImage(files) #obj 
     print(img)
     print(img.dtype)
     print(img.get_keyword("NAXIS1"), img.get_keyword("NAXIS2"))
+
+    # src/stats
+    stats = compute_stats(img.data)
+    
+    for stat, value in stats.items():
+        print(f"{stat}: {value:.2f}")
