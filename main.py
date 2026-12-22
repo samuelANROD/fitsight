@@ -1,6 +1,8 @@
 from pathlib import Path
+
 from src.fitsight.fits_image import FitsImage
 from src.fitsight.stats import compute_stats
+from src.fitsight.plotting import show_image
 
 data_dir = Path("data")
 # list for images, using .glob("*.fits")
@@ -25,6 +27,9 @@ for files in fits_files:
 
     # src/stats
     stats = compute_stats(img.data)
-    
+
     for stat, value in stats.items():
         print(f"{stat}: {value:.2f}")
+
+    #src/plotting fun -> show image
+    show_image(img.data, img.path.name) #data, title
