@@ -22,8 +22,8 @@ for files in fits_files:
     #src/fits_image
     img = FitsImage(files) #obj 
     print(img)
-    print(img.dtype)
-    print(img.get_keyword("NAXIS1"), img.get_keyword("NAXIS2"))
+    print(f"Pixel type: {img.dtype}")
+    print("Size:", img.get_keyword("NAXIS1"), img.get_keyword("NAXIS2"), "pixels (width x height)")
 
     # src/stats
     stats = compute_stats(img.data)
