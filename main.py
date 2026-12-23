@@ -5,8 +5,7 @@ from src.fitsight.fits_image import FitsImage
 #src/stats
 from src.fitsight.stats import compute_stats
 # src/plotting
-from src.fitsight.plotting import show_image
-from src.fitsight.plotting import show_histogram
+from src.fitsight.plotting import show_analysis
 
 data_dir = Path("data")
 # list for images, using .glob("*.fits")
@@ -35,7 +34,6 @@ for files in fits_files:
     for stat, value in stats.items():
         print(f"{stat}: {value:.2f}")
 
-    #src/plotting func -> show image
-    show_image(img.data, img.path.name) #data, title
-    #src/plotting func -> show histogram
-    show_histogram(img.data, img.path.name)
+    # src/plotting -> show analysis 
+    # Previously, the two initial plotting functions were located here; now, only the analysis function is needed
+    show_analysis(img.data, img.path.name)
