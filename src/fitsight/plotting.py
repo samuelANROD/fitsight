@@ -7,7 +7,7 @@ def show_image(ax, data, title):
         
     vmin, vmax = ZScaleInterval().get_limits(data) # I’m doing this because very bright stars can make the rest look dark.
 
-    im = ax.imshow(data, cmap='grey', origin='lower', # adding color and image direction
+    im = ax.imshow(data, cmap='cubehelix', origin='lower', # adding color and image direction
                 vmin=vmin, vmax=vmax)
 
     plt.colorbar(im, ax=ax)
