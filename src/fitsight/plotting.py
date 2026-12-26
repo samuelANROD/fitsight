@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from astropy.visualization import ZScaleInterval, ImageNormalize, AsinhStretch
 
-def show_image(ax, data, title, cmap="inferno"): # parameter for color
+def show_image(ax, data, title, cmap="gray_r"): # parameter for color
     if data.ndim == 3: # number of dimensions
         data = data[0]
         
@@ -28,7 +28,7 @@ def show_histogram(ax, data, title):
     ax.set_ylabel("Number of pixels")
 
 #function to display the image and the histogram together
-def show_analysis(data, title, cmap="inferno"):
+def show_analysis(data, title, cmap="gray_r"):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
     show_image(ax1, data, title, cmap)
     show_histogram(ax2, data, title)
