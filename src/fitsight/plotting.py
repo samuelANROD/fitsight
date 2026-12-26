@@ -28,10 +28,13 @@ def show_histogram(ax, data, title):
     ax.set_ylabel("Number of pixels")
 
 #function to display the image and the histogram together
-def show_analysis(data, title, cmap="gray_r"):
+def show_analysis(data, title, cmap="gray_r", save_path=None):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
     show_image(ax1, data, title, cmap)
     show_histogram(ax2, data, title)
 
     plt.tight_layout()
+    if save_path is not None:
+        fig.savefig(save_path, dpi=150)
+        
     plt.show()
