@@ -1,4 +1,5 @@
 from pathlib import Path
+import argparse
 
 #src/fits_image
 from src.fitsight.fits_image import FitsImage
@@ -8,8 +9,14 @@ from src.fitsight.stats import compute_stats
 from src.fitsight.plotting import show_analysis
 
 data_dir = Path("data")
+
+parser = argparse.ArgumentParser(description="Fits image reader")
+parser.add_argument("--save", action="store_true", help="save PNG to output/")
+args = parser.parse_args()
+
 output_dir = Path("output")
 output_dir.mkdir(exist_ok=True)
+
 # list for images, using .glob("*.fits")
 fits_files = list(data_dir.glob("*.fits"))
 
@@ -40,5 +47,10 @@ for files in fits_files:
 
     # src/plotting -> show analysis
     # output/<fits name>.png
-    png_path = output_dir / f"{files.stem}.png"
+    
+    if args.save:
+        png_path = output_dir / f"{files.stem}.png"
+    else:    
+        png_path = None
+
     show_analysis(img.data, img.path.name, save_path=png_path)
