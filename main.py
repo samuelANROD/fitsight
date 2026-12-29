@@ -12,6 +12,7 @@ data_dir = Path("data")
 
 parser = argparse.ArgumentParser(description="Fits image reader")
 parser.add_argument("--save", action="store_true", help="save PNG to output/")
+parser.add_argument("--cmap", default="gray", help="matplotlib colormap name")
 args = parser.parse_args()
 
 output_dir = Path("output")
@@ -53,4 +54,7 @@ for files in fits_files:
     else:    
         png_path = None
 
-    show_analysis(img.data, img.path.name, save_path=png_path)
+    show_analysis(img.data, img.path.name, save_path=png_path, cmap=args.cmap)
+    # use python main.py --save for save images
+    # use python main.py --cmap color for show images with color
+    # Exemple: python main.py --cmap gray --save
