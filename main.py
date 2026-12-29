@@ -9,7 +9,7 @@ from src.fitsight.plotting import show_analysis
 
 data_dir = Path("data")
 output_dir = Path("output")
-output_dir = Path.mkdir(exists_ok=True)
+output_dir.mkdir(exist_ok=True)
 # list for images, using .glob("*.fits")
 fits_files = list(data_dir.glob("*.fits"))
 
@@ -37,10 +37,6 @@ for files in fits_files:
         print(f"{stat}: {value:.2f}")
 
     print("")
-
-    # src/plotting -> show analysis 
-    # Previously, the two initial plotting functions were located here; now, only the analysis function is needed
-    show_analysis(img.data, img.path.name)
 
     # src/plotting -> show analysis
     # output/<fits name>.png
